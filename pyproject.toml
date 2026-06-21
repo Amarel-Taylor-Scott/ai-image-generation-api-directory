@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-image-api-directory"
+version = "0.1.0"
+description = "A catalog of free & affordable AI image-generation API providers, with discovery, scanning, benchmarking, and reporting."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Taylor Amarel" }]
+keywords = ["ai", "image-generation", "api", "directory", "providers", "free", "discovery"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "openai>=1.30.0",
+    "rich>=13.7.0",
+    "pydantic>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "tenacity>=8.2.0",
+    "pyyaml>=6.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Amarel-Taylor-Scott/ai-image-generation-api-directory"
+
+[project.scripts]
+ai-image-dir = "main:main"
+
+[tool.setuptools]
+py-modules = ["__version__", "config", "providers", "report_generator", "scanner", "main"]
