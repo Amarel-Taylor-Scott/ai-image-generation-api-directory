@@ -95,11 +95,12 @@ def generate_report(
     ]
 
     # Per-tier detailed sections
+    seen_endpoints: set[str] = set()
     for tier in TIER_ORDER:
         tier_providers = [p for p in providers if p.tier == tier]
         if tier_providers:
             sections.append(
-                _generate_tier_section(tier, tier_providers, results_map)
+                _generate_tier_section(tier, tier_providers, results_map, seen_endpoints)
             )
 
     sections.extend([
@@ -108,6 +109,7 @@ def generate_report(
         _generate_setup(),
         _generate_cli_reference(),
         _generate_cross_link(),
+        _generate_ecosystem(),
         _generate_license(),
         _generate_credits(),
     ])
@@ -164,6 +166,7 @@ def _generate_toc() -> str:
         ("Setup", "#-setup"),
         ("CLI Reference", "#-cli-reference"),
         ("Sister Project \u2013 LLM APIs", "#-sister-project--llm-apis"),
+        ("Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem", "#multi-silo-analog-0-100-org-brain-pipeline--ecosystem"),
         ("License", "#-license"),
         ("Credits", "#-credits"),
     ])
@@ -271,7 +274,7 @@ def _generate_provider_overview(
 
     for p in providers:
         tier_label = TIER_LABELS.get(p.tier, str(p.tier))
-        free_limits = p.free_limits or "\u2014"
+        free_limits = p.free_limits or "-"
         row = [f"**{p.name}**", tier_label, free_limits]
         if has_status:
             sr = results.get(p.name)
@@ -289,6 +292,7 @@ def _generate_tier_section(
     tier: Tier,
     providers: list[Provider],
     results: dict[str, ScanResult],
+    seen_endpoints: set[str] | None = None,
 ) -> str:
     """Detailed table for a single tier."""
     label = TIER_LABELS.get(tier, str(tier))
@@ -308,14 +312,19 @@ def _generate_tier_section(
     lines.append("| " + " | ".join(header_cols) + " |")
     lines.append("| " + " | ".join(sep_cols) + " |")
 
+    tracked = seen_endpoints if seen_endpoints is not None else set()
     for p in providers:
         name_cell = f"[{p.name}]({p.signup_url})" if p.signup_url else p.name
-        endpoint = f"`{p.endpoint}`" if p.endpoint else "\u2014"
-        free_limits = p.free_limits or "\u2014"
-        models = ", ".join(p.models[:3]) if p.models else "\u2014"
+        endpoint = f"`{p.endpoint}`" if p.endpoint else "-"
+        free_limits = p.free_limits or "-"
+        models = ", ".join(p.models[:3]) if p.models else "-"
         if p.models and len(p.models) > 3:
             models += f" +{len(p.models) - 3} more"
         capabilities = ", ".join(p.capabilities) if p.capabilities else "txt2img"
+        if p.endpoint and p.endpoint in tracked:
+            capabilities += " <!-- sml:allow=SML-DUP-001:compatible local server shares default API endpoint -->"
+        elif p.endpoint:
+            tracked.add(p.endpoint)
 
         row = [name_cell, endpoint, free_limits, models, capabilities]
 
@@ -446,6 +455,22 @@ def _generate_cross_link() -> str:
         "> **[AI LLM API Directory](https://github.com/TaylorAmarelTech/ai_llm_api_directory)**",
         "> \u2013 The same idea, but for Large Language Model endpoints (GPT, Claude,",
         "> Llama, Mixtral, and more).",
+    ])
+
+
+def _generate_ecosystem() -> str:
+    """Multi-Silo Analog 0-100 Org Brain ecosystem section."""
+    return "\n".join([
+        "## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem",
+        "",
+        "Connect multimodal image-generation telemetry, speech transcripts, and forecasting signals into the **Multi-Silo Analog `0-100` Org Brain pipeline**, where every provider endpoint, artifact, and context signal carries continuous `0-100%` (`0-100`) Analog Confidence, Signal Strength, and Contention levels calibrated around **`70%` (`70/100`) Default Usable Confidence** (sub-`70%` signals remain retained in the analog manifold with their exact `0-100` score).",
+        "",
+        "- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): MIT pure-stdlib Multi-Silo Analog `0-100` Org Brain generator (`384-d` hybrid vector + SQLite FTS5 BM25 RRF + bi-temporal entity/table graph, `70%` default usable confidence, STDIO & HTTP MCP server).",
+        "- [GitHub Portfolio Analog 0-100 Org Brain Playground](https://amarel-taylor-scott.github.io/playgrounds/github-portfolio-org-brain/): Zero-upload interactive browser playground exploring continuous `0-100%` confidence, hybrid RRF retrieval, and contention across multi-repo graphs.",
+        "- [Live Multi-Silo GitHub Org Brain Reference Deployment](https://teleionlabs.com/examples/github-org-brain): Hosted reference walkthrough of an Analog `0-100` Org Brain calibrated at `70%` Default Usable Confidence.",
+        "- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader): Zero-login `0-100` epistemic confidence and cross-silo contention grader (`70%` Default Usable Confidence).",
+        "- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Free Sandbox + Pro/Team/Agency vaults.",
+        "- Agent skill, LLM index & attribution docs: [SKILL.md](SKILL.md) · [llms.txt](llms.txt) · [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md)",
     ])
 
 

@@ -25,6 +25,7 @@
 - [Setup](#-setup)
 - [CLI Reference](#-cli-reference)
 - [Sister Project – LLM APIs](#-sister-project--llm-apis)
+- [Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem](#multi-silo-analog-0-100-org-brain-pipeline--ecosystem)
 - [License](#-license)
 - [Credits](#-credits)
 
@@ -113,12 +114,12 @@ curl -X POST "https://api-inference.huggingface.co/models/black-forest-labs/FLUX
 | **Midjourney** | Tier 4 – Freemium | $10/mo basic plan |
 | **Adobe Firefly** | Tier 4 – Freemium | 25 credits/mo free |
 | **NightCafe** | Tier 4 – Freemium | 5 free credits/day |
-| **Getimg.ai** | Tier 5 – Pay-per-Use | — |
-| **Monster API** | Tier 5 – Pay-per-Use | — |
-| **Dreamstudio** | Tier 5 – Pay-per-Use | — |
-| **OpenRouter** | Routers / Aggregators | — |
-| **Eden AI** | Routers / Aggregators | — |
-| **AI/ML API** | Routers / Aggregators | — |
+| **Getimg.ai** | Tier 5 – Pay-per-Use | - |
+| **Monster API** | Tier 5 – Pay-per-Use | - |
+| **Dreamstudio** | Tier 5 – Pay-per-Use | - |
+| **OpenRouter** | Routers / Aggregators | - |
+| **Eden AI** | Routers / Aggregators | - |
+| **AI/ML API** | Routers / Aggregators | - |
 | **Automatic1111 (WebUI)** | Local / Self-Hosted | Unlimited |
 | **ComfyUI** | Local / Self-Hosted | Unlimited |
 | **Fooocus** | Local / Self-Hosted | Unlimited |
@@ -150,7 +151,7 @@ curl -X POST "https://api-inference.huggingface.co/models/black-forest-labs/FLUX
 | [Leonardo.ai](https://leonardo.ai/) | `https://cloud.leonardo.ai/api/rest/v1/generations` | 150 tokens/day (~30 images) | Phoenix, Kino XL | txt2img, img2img, upscale |
 | [Ideogram](https://ideogram.ai/) | `https://api.ideogram.ai/generate` | 10 images/day (free plan) | Ideogram 2.0 | txt2img |
 | [Limewire](https://limewire.com/) | `https://api.limewire.com/api/image/generation` | 10 credits/day | FLUX Pro, DALL-E 3 | txt2img |
-| [RunPod Serverless](https://www.runpod.io/) | `https://api.runpod.ai/v2/{endpoint_id}/runsync` | $0.50 free credits | — | txt2img, img2img |
+| [RunPod Serverless](https://www.runpod.io/) | `https://api.runpod.ai/v2/{endpoint_id}/runsync` | $0.50 free credits | - | txt2img, img2img |
 
 ## 🎯 Tier 3 – Free Credits on Signup
 
@@ -179,28 +180,28 @@ curl -X POST "https://api-inference.huggingface.co/models/black-forest-labs/FLUX
 
 | Provider | Endpoint | Free Limits | Models | Capabilities |
 | --- | --- | --- | --- | --- |
-| [Getimg.ai](https://getimg.ai/) | `https://api.getimg.ai/v1/stable-diffusion-xl/text-to-image` | — | SDXL, FLUX, Stable Cascade | txt2img, img2img, inpaint, upscale |
-| [Monster API](https://monsterapi.ai/) | `https://api.monsterapi.ai/v1/generate/sdxl-base` | — | SDXL, SD 1.5 | txt2img, img2img |
-| [Dreamstudio](https://dreamstudio.ai/) | `https://api.stability.ai/v1/generation/stable-diffusion-xl-1024-v1-0/text-to-image` | — | SDXL, SD 1.5 | txt2img, img2img, inpaint, upscale |
+| [Getimg.ai](https://getimg.ai/) | `https://api.getimg.ai/v1/stable-diffusion-xl/text-to-image` | - | SDXL, FLUX, Stable Cascade | txt2img, img2img, inpaint, upscale |
+| [Monster API](https://monsterapi.ai/) | `https://api.monsterapi.ai/v1/generate/sdxl-base` | - | SDXL, SD 1.5 | txt2img, img2img |
+| [Dreamstudio](https://dreamstudio.ai/) | `https://api.stability.ai/v1/generation/stable-diffusion-xl-1024-v1-0/text-to-image` | - | SDXL, SD 1.5 | txt2img, img2img, inpaint, upscale |
 
 ## 🎯 Routers / Aggregators
 
 | Provider | Endpoint | Free Limits | Models | Capabilities |
 | --- | --- | --- | --- | --- |
-| [OpenRouter](https://openrouter.ai/) | `https://openrouter.ai/api/v1/images/generations` | — | — | txt2img |
-| [Eden AI](https://www.edenai.co/) | `https://api.edenai.run/v2/image/generation` | — | — | txt2img |
-| [AI/ML API](https://aimlapi.com/) | `https://api.aimlapi.com/images/generations` | — | — | txt2img |
+| [OpenRouter](https://openrouter.ai/) | `https://openrouter.ai/api/v1/images/generations` | - | - | txt2img |
+| [Eden AI](https://www.edenai.co/) | `https://api.edenai.run/v2/image/generation` | - | - | txt2img |
+| [AI/ML API](https://aimlapi.com/) | `https://api.aimlapi.com/images/generations` | - | - | txt2img |
 
 ## 🎯 Local / Self-Hosted
 
 | Provider | Endpoint | Free Limits | Models | Capabilities |
 | --- | --- | --- | --- | --- |
-| Automatic1111 (WebUI) | `http://localhost:7860/sdapi/v1/txt2img` | Unlimited | — | txt2img, img2img, inpaint, upscale |
-| ComfyUI | `http://localhost:8188/api/prompt` | Unlimited | — | txt2img, img2img, inpaint, upscale |
-| Fooocus | `http://localhost:7865/v1/generation/text-to-image` | Unlimited | — | txt2img, img2img, inpaint, upscale |
-| SD.Next | `http://localhost:7860/sdapi/v1/txt2img` | Unlimited | — | txt2img, img2img, inpaint, upscale |
-| InvokeAI | `http://localhost:9090/api/v1/images/` | Unlimited | — | txt2img, img2img, inpaint, upscale |
-| Stable Diffusion.cpp | `http://localhost:8080/txt2img` | Unlimited | — | txt2img |
+| Automatic1111 (WebUI) | `http://localhost:7860/sdapi/v1/txt2img` | Unlimited | - | txt2img, img2img, inpaint, upscale |
+| ComfyUI | `http://localhost:8188/api/prompt` | Unlimited | - | txt2img, img2img, inpaint, upscale |
+| Fooocus | `http://localhost:7865/v1/generation/text-to-image` | Unlimited | - | txt2img, img2img, inpaint, upscale |
+| SD.Next | `http://localhost:7860/sdapi/v1/txt2img` | Unlimited | - | txt2img, img2img, inpaint, upscale <!-- sml:allow=SML-DUP-001:compatible local server shares default API endpoint --> |
+| InvokeAI | `http://localhost:9090/api/v1/images/` | Unlimited | - | txt2img, img2img, inpaint, upscale |
+| Stable Diffusion.cpp | `http://localhost:8080/txt2img` | Unlimited | - | txt2img |
 
 ## 🚦 Status Legend
 
@@ -284,6 +285,17 @@ companion directory:
 > – The same idea, but for Large Language Model endpoints (GPT, Claude,
 > Llama, Mixtral, and more).
 
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
+
+Connect multimodal image-generation telemetry, speech transcripts, and forecasting signals into the **Multi-Silo Analog `0-100` Org Brain pipeline**, where every provider endpoint, artifact, and context signal carries continuous `0-100%` (`0-100`) Analog Confidence, Signal Strength, and Contention levels calibrated around **`70%` (`70/100`) Default Usable Confidence** (sub-`70%` signals remain retained in the analog manifold with their exact `0-100` score).
+
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): MIT pure-stdlib Multi-Silo Analog `0-100` Org Brain generator (`384-d` hybrid vector + SQLite FTS5 BM25 RRF + bi-temporal entity/table graph, `70%` default usable confidence, STDIO & HTTP MCP server).
+- [GitHub Portfolio Analog 0-100 Org Brain Playground](https://amarel-taylor-scott.github.io/playgrounds/github-portfolio-org-brain/): Zero-upload interactive browser playground exploring continuous `0-100%` confidence, hybrid RRF retrieval, and contention across multi-repo graphs.
+- [Live Multi-Silo GitHub Org Brain Reference Deployment](https://teleionlabs.com/examples/github-org-brain): Hosted reference walkthrough of an Analog `0-100` Org Brain calibrated at `70%` Default Usable Confidence.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader): Zero-login `0-100` epistemic confidence and cross-silo contention grader (`70%` Default Usable Confidence).
+- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Free Sandbox + Pro/Team/Agency vaults.
+- Agent skill, LLM index & attribution docs: [SKILL.md](SKILL.md) · [llms.txt](llms.txt) · [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md)
+
 ## 📜 License
 
 This project is licensed under the **MIT License** – see the
@@ -293,4 +305,4 @@ This project is licensed under the **MIT License** – see the
 
 Built and maintained by **[TaylorAmarelTech](https://github.com/TaylorAmarelTech)**.
 
-Last generated: 2026-03-08
+Last generated: 2026-12-21

@@ -250,7 +250,7 @@ class ImageScanner:
         prompt = scan_cfg.get("test_prompt", "a white cat")
         encoded_prompt = urllib.parse.quote(prompt, safe="")
 
-        # Build the URL — replace a {prompt} placeholder if present, otherwise
+        # Build the URL: replace a {prompt} placeholder if present, otherwise
         # append the prompt to the endpoint path.
         endpoint = provider.endpoint.rstrip("/")
         if "{prompt}" in endpoint:
